@@ -1,9 +1,7 @@
 # Maintaining Who's that Halo?
 
-> **Start with the hub's `MAINTAINING.md`** (repo `LeGilly.github.io`, or
-> https://github.com/LeGilly/LeGilly.github.io/blob/main/MAINTAINING.md): how the owner works, versions and
-> releases, the rules every site follows, and the shared navigation bar and colour themes.
-> This file only covers what's specific to Who's that Halo?.
+> **Start with the hub's [`MAINTAINING.md`](https://github.com/LeGilly/LeGilly.github.io/blob/main/MAINTAINING.md)**
+> (repo `LeGilly.github.io`). This file only covers what's specific to Who's that Halo?.
 
 ## Layout
 
@@ -40,24 +38,19 @@
 
 - Version: `index.html` (footer `vX.Y.Z` and every `?v=`: style.css, js/app.js). A test checks they all match the changelog.
 - The weekly halo commits don't need a version.
-- The repo is on the owner's PC with Windows line endings (CRLF), and the halo bot commits to `main`:
-  **fetch/pull before committing**.
 
 ## Constraints
 
-- **Content security policy** (meta tag): `default-src 'none'; script-src 'self' https://legilly.com;
-  style-src 'self' https://legilly.com; img-src 'self'; connect-src 'self'`. No inline scripts or styles, no third-party anything, images only
-  from this site (which is why `extra` halos must live in `custom/`).
+- **Content security policy:** the hub's rule, plus `img-src 'self'; connect-src 'self'`. Images only from
+  this site, which is why `extra` halos must live in `custom/`.
 - Browser storage (`localStorage`): chosen halo groups (`pools`), Silhouette mode (`hard`), best streaks
   per group set and mode, and the current round.
 
 ## Testing
 
-How tests run (GitHub, locally, keeping them current) is in the hub's `MAINTAINING.md`, "Tests".
 `tests/game.spec.mjs` plays rounds with three halos taken from `halos/halos.json` (right, wrong, skip,
 summary, review of missed halos, progress after a reload, restart, Silhouette mode, phone width). The test
 files get published with the site (the workflow publishes the whole folder); that's harmless.
-Still check light and dark mode by eye.
 
 ## Shared bar and themes: what's specific here
 

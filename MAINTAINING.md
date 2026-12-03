@@ -22,6 +22,9 @@
 - The workflow runs every Wednesday at 04:17 UTC, on every push, and on demand (Actions → Update halos and
   deploy → Run workflow). It runs the updater, commits changed halos as `github-actions[bot]`
   ("Update halos from the wiki"), then deploys. If the wiki is unreachable it still deploys what exists.
+- GitHub's deploy step sometimes fails with "No artifacts named github-pages were found" right after the
+  upload (about 1 run in 5 until Dec 2026; a manual re-run always worked). The workflow now waits 60 s and
+  deploys once more. If a run still fails with that error, re-run it by hand.
 - Because the bot commits to `main`, the owner should **fetch/pull before committing** to avoid conflicts.
 - The updater: polite (one download every 1.5 s, stops after 5 failures in a row or 30 minutes), only
   downloads new or changed halos, refuses oversized images. Raise `PROCESS_VERSION` when the image
